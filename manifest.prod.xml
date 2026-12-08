@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+           xsi:type="TaskPaneApp">
+  <Id>fb7f418b-6e81-4ea6-94b3-2a410151eb27</Id>
+  <Version>0.1.0.0</Version>
+  <ProviderName>Excel Smart Assistant</ProviderName>
+  <DefaultLocale>ar-SA</DefaultLocale>
+  <DisplayName DefaultValue="المساعد الذكي للتحليل">
+    <Override Locale="en-US" Value="Smart Analysis Assistant"/>
+  </DisplayName>
+  <Description DefaultValue="تحليل بيانات الملف المفتوح وإنشاء جداول Pivot وشارتات بضغطة زر.">
+    <Override Locale="en-US" Value="Analyze the open workbook and build PivotTables and charts in one click."/>
+  </Description>
+  <IconUrl DefaultValue="https://kalwanc-del.github.io/excel-smart-assistant/assets/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://kalwanc-del.github.io/excel-smart-assistant/assets/icon-80.png"/>
+  <SupportUrl DefaultValue="https://kalwanc-del.github.io/excel-smart-assistant/src/taskpane.html"/>
+  <AppDomains>
+    <AppDomain>https://kalwanc-del.github.io</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Workbook"/>
+  </Hosts>
+  <Requirements>
+    <Sets DefaultMinVersion="1.1">
+      <Set Name="ExcelApi" MinVersion="1.8"/>
+    </Sets>
+  </Requirements>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://kalwanc-del.github.io/excel-smart-assistant/src/taskpane.html"/>
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Workbook">
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="GetStarted.Title"/>
+            <Description resid="GetStarted.Description"/>
+            <LearnMoreUrl resid="Taskpane.Url"/>
+          </GetStarted>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="SmartAssistant.Group">
+                <Label resid="Group.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.16"/>
+                  <bt:Image size="32" resid="Icon.32"/>
+                  <bt:Image size="80" resid="Icon.80"/>
+                </Icon>
+                <Control xsi:type="Button" id="SmartAssistant.OpenButton">
+                  <Label resid="Button.Label"/>
+                  <Supertip>
+                    <Title resid="Button.Label"/>
+                    <Description resid="Button.Tooltip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16"/>
+                    <bt:Image size="32" resid="Icon.32"/>
+                    <bt:Image size="80" resid="Icon.80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>SmartAssistantPane</TaskpaneId>
+                    <SourceLocation resid="Taskpane.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.16" DefaultValue="https://kalwanc-del.github.io/excel-smart-assistant/assets/icon-16.png"/>
+        <bt:Image id="Icon.32" DefaultValue="https://kalwanc-del.github.io/excel-smart-assistant/assets/icon-32.png"/>
+        <bt:Image id="Icon.80" DefaultValue="https://kalwanc-del.github.io/excel-smart-assistant/assets/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Taskpane.Url" DefaultValue="https://kalwanc-del.github.io/excel-smart-assistant/src/taskpane.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="GetStarted.Title" DefaultValue="المساعد الذكي جاهز">
+          <bt:Override Locale="en-US" Value="Smart Assistant is ready"/>
+        </bt:String>
+        <bt:String id="Group.Label" DefaultValue="المساعد الذكي">
+          <bt:Override Locale="en-US" Value="Smart Assistant"/>
+        </bt:String>
+        <bt:String id="Button.Label" DefaultValue="تحليل البيانات">
+          <bt:Override Locale="en-US" Value="Analyze Data"/>
+        </bt:String>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="GetStarted.Description" DefaultValue="اضغط زر (تحليل البيانات) في تبويب الشريط الرئيسي لفتح اللوحة.">
+          <bt:Override Locale="en-US" Value="Click Analyze Data on the Home tab to open the pane."/>
+        </bt:String>
+        <bt:String id="Button.Tooltip" DefaultValue="افتح لوحة التحليل لإنشاء ملخصات وجداول Pivot وشارتات.">
+          <bt:Override Locale="en-US" Value="Open the analysis pane to build summaries, PivotTables and charts."/>
+        </bt:String>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

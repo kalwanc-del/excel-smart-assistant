@@ -1,0 +1,19 @@
+{
+  "name": "excel-smart-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Excel task-pane add-in prototype: analyses, PivotTables and charts (AR/EN).",
+  "scripts": {
+    "certs": "office-addin-dev-certs install",
+    "serve": "node scripts/serve.js",
+    "start": "office-addin-debugging start manifest.xml desktop --app excel --dev-server \"npm run serve\" --dev-server-port 3000",
+    "stop": "office-addin-debugging stop manifest.xml",
+    "validate": "office-addin-manifest validate manifest.xml",
+    "test": "node tests/analysis.test.js"
+  },
+  "devDependencies": {
+    "office-addin-debugging": "^6.0.0",
+    "office-addin-dev-certs": "^2.0.0",
+    "office-addin-manifest": "^2.0.0"
+  }
+}

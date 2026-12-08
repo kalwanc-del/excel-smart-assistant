@@ -1,0 +1,23 @@
+const A = require("../src/analysis.js");
+const assert = require("assert");
+assert.ok(A.isDateFormat("m/d/yyyy"));
+assert.ok(A.isDateFormat("yyyy-mm-dd"));
+assert.ok(A.isDateFormat("[$-409]mmmm d, yyyy"));
+assert.ok(!A.isDateFormat("#,##0.00"));
+assert.ok(!A.isDateFormat("General"));
+assert.ok(!A.isDateFormat("0%"));
+assert.ok(!A.isDateFormat('"SAR" #,##0'));
+// 45658 = 2025-01-01
+assert.strictEqual(A.serialToDate(45658).toISOString().slice(0,10), "2025-01-01");
+const rows = [["الرياض", 45658, 100], ["جدة", 45689, 50], ["الرياض", 45700, 25], ["", 45700, 5], ["جدة", 45750, "x"]];
+assert.deepStrictEqual(A.detectTypes(rows, ["General","yyyy-mm-dd","#,##0"], 3), ["text","date","text"]);
+assert.deepStrictEqual(A.detectTypes(rows.slice(0,4), ["General","yyyy-mm-dd","#,##0"], 3), ["text","date","number"]);
+assert.deepStrictEqual(A.groupBy(rows, 0, 2, "sum"), [["الرياض",125],["جدة",50]]);
+assert.deepStrictEqual(A.groupBy(rows, 0, -1, "sum"), [["الرياض",2],["جدة",2]]);
+assert.deepStrictEqual(A.groupBy(rows, 0, 2, "average"), [["الرياض",62.5],["جدة",50]]);
+assert.deepStrictEqual(A.trend(rows, 1, 2, "sum", "month"), [["2025-01",100],["2025-02",80],["2025-04",0]]);
+assert.deepStrictEqual(A.trend(rows, 1, 2, "sum", "quarter"), [["2025-Q1",180],["2025-Q2",0]]);
+assert.deepStrictEqual(A.topN([["a",1],["b",5],["c",3]], 2, "Other", "sum"), [["b",5],["c",3],["Other",1]]);
+const s = A.columnStats(rows.slice(0,4), 2, "number");
+assert.strictEqual(s.sum, 180); assert.strictEqual(s.median, 37.5); assert.strictEqual(s.unique, 4);
+console.log("all analysis tests passed");

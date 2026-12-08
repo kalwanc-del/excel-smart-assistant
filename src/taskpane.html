@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>المساعد الذكي للتحليل</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <link rel="stylesheet" href="taskpane.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="../assets/icon-32.png" alt="" width="24" height="24" />
+      <h1 data-i18n="appTitle"></h1>
+    </div>
+    <button id="langBtn" class="ghost" type="button"></button>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="card-head">
+        <h2 data-i18n="dataTitle"></h2>
+        <button id="loadBtn" type="button" class="secondary" data-i18n="loadData"></button>
+      </div>
+      <p class="hint" data-i18n="dataHint"></p>
+      <div id="dataInfo" class="data-info hidden">
+        <div class="meta"><span id="dataMeta"></span></div>
+        <ul id="columnList" class="columns"></ul>
+      </div>
+    </section>
+
+    <section id="analysisCard" class="card disabled">
+      <h2 data-i18n="analysisTitle"></h2>
+      <div class="choices" id="analysisChoices">
+        <label class="choice"><input type="radio" name="analysis" value="summary" checked /><span data-i18n="aSummary"></span></label>
+        <label class="choice"><input type="radio" name="analysis" value="chart" /><span data-i18n="aChart"></span></label>
+        <label class="choice"><input type="radio" name="analysis" value="pivot" /><span data-i18n="aPivot"></span></label>
+        <label class="choice"><input type="radio" name="analysis" value="trend" /><span data-i18n="aTrend"></span></label>
+      </div>
+
+      <p class="hint" id="analysisHint"></p>
+
+      <div class="options" data-for="chart">
+        <label><span data-i18n="chartType"></span>
+          <select id="chartType">
+            <option value="ColumnClustered" data-i18n="ctColumn"></option>
+            <option value="BarClustered" data-i18n="ctBar"></option>
+            <option value="Line" data-i18n="ctLine"></option>
+            <option value="Pie" data-i18n="ctPie"></option>
+            <option value="Doughnut" data-i18n="ctDoughnut"></option>
+          </select>
+        </label>
+        <label><span data-i18n="categoryCol"></span><select id="chartCategory" data-cols="any"></select></label>
+        <label><span data-i18n="valueCol"></span><select id="chartValue" data-cols="number" data-count="1"></select></label>
+        <label><span data-i18n="aggregation"></span><select id="chartAgg" data-agg="1"></select></label>
+        <label><span data-i18n="topN"></span>
+          <select id="chartTop">
+            <option value="10">10</option>
+            <option value="20">20</option>
+            <option value="0" data-i18n="all"></option>
+          </select>
+        </label>
+      </div>
+
+      <div class="options" data-for="pivot">
+        <label><span data-i18n="rowsField"></span><select id="pivotRows" data-cols="any"></select></label>
+        <label><span data-i18n="colsField"></span><select id="pivotCols" data-cols="any" data-none="1"></select></label>
+        <label><span data-i18n="valueCol"></span><select id="pivotValue" data-cols="number"></select></label>
+        <label><span data-i18n="aggregation"></span><select id="pivotAgg" data-agg="1"></select></label>
+      </div>
+
+      <div class="options" data-for="trend">
+        <label><span data-i18n="dateCol"></span><select id="trendDate" data-cols="date"></select></label>
+        <label><span data-i18n="valueCol"></span><select id="trendValue" data-cols="number" data-count="1"></select></label>
+        <label><span data-i18n="aggregation"></span><select id="trendAgg" data-agg="1"></select></label>
+        <label><span data-i18n="period"></span>
+          <select id="trendPeriod">
+            <option value="month" data-i18n="pMonth"></option>
+            <option value="quarter" data-i18n="pQuarter"></option>
+            <option value="year" data-i18n="pYear"></option>
+            <option value="day" data-i18n="pDay"></option>
+          </select>
+        </label>
+      </div>
+
+      <button id="runBtn" type="button" class="primary" data-i18n="run"></button>
+    </section>
+
+    <section class="card soon">
+      <h2 data-i18n="aiTitle"></h2>
+      <textarea id="aiBox" rows="2" disabled></textarea>
+      <p class="hint" data-i18n="aiSoon"></p>
+    </section>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+  </main>
+
+  <script src="i18n.js"></script>
+  <script src="analysis.js"></script>
+  <script src="taskpane.js"></script>
+</body>
+</html>
